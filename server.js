@@ -3,7 +3,7 @@ const Datastore = require('nedb');
 const app = express();
 
 app.use(express.json());
-// Hii inaruhusu kuonyesha muonekano wa fomu na logo
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static('public'));
 
 const database = new Datastore('wasusi.db');
@@ -16,13 +16,13 @@ app.get('/wasusi', (req, res) => {
     });
 });
 
-app.get('/sajili-haraka', (req, res) => {
+app.post('/sajili-haraka', (req, res) => {
     const msusiMpya = {
-        jina: req.query.jina || "Neema",
-        mtindo: req.query.mtindo || "Mabutu",
-        bei: parseInt(req.query.bei) || 15000
+        jina: req.body.jina || "Neema",
+        mtindo: req.body.mtindo || "Mabutu",
+        bei: parseInt(req.body.bei) || 15000
     };
-    
+
     database.insert(msusiMpya, (err, doc) => {
         if (err) return res.status(500).send(err);
         res.json(doc);
