@@ -5,50 +5,41 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mfumo wa Wasusi App</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; text-align: center; }
-        .container { max-width: 400px; background: white; margin: 30px auto; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 10px rgba(0,0,0,0.1); }
-        .logo { width: 100px; height: 100px; border-radius: 50%; background: #e91e63; color: white; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: bold; margin: 0 auto 20px auto; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
-        h2 { color: #333; margin-bottom: 20px; }
-        input, select { width: 90%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; }
-        button { width: 95%; padding: 12px; background: #e91e63; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; font-weight: bold; }
-        button:hover { background: #c2185b; }
-        .footer { margin-top: 20px; font-size: 12px; color: #777; }
+        body { font-family: Arial; background-color: #f4f4f4; padding: 20px; }
+        .container { max-width: 400px; background: white; margin: 30px auto; padding: 20px; border-radius: 8px; text-align: center; }
+        input, button { width: 90%; padding: 12px; margin: 10px 0; display: block; margin-left: auto; margin-right: auto; }
     </style>
 </head>
 <body>
-
 <div class="container">
-    <!-- Hapa ndio muonekano wa Logo ya App yetu -->
-    <div class="logo">✂️</div>
     <h2>Ususi App - Usajili</h2>
-    
     <form id="sajiliForm">
         <input type="text" id="jina" placeholder="Jina la Msusi" required>
-        <input type="text" id="mtindo" placeholder="Mtindo wa Nywele (Mf. Mabutu)" required>
+        <input type="text" id="mtindo" placeholder="Mtindo wa Nywele" required>
         <input type="number" id="bei" placeholder="Bei ya Kusuka (Tsh)" required>
         <button type="submit">Sajili Msusi Sasa</button>
     </form>
-    
-    <div class="footer">Mfumo wa Wasusi v1.0 | By Professor</div>
 </div>
-
 <script>
     document.getElementById('sajiliForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const jina = document.getElementById('jina').value;
-        const mtindo = document.getElementById('mtindo').value;
-        const bei = document.getElementById('bei').value;
-
-        // Inatuma data kwenye database yetu tuliyotengeneza Termux
-        const response = await fetch(`/sajili-haraka?jina=${jina}&mtindo=${mtindo}&bei=${bei}`);
-        if(response.ok) {
-            alert('Hongera! Msusi amesajiliwa kikamilifu kwenye mfumo.');
+        const data = {
+            jina: document.getElementById('jina').value,
+            mtindo: document.getElementById('mtindo').value,
+            bei: document.getElementById('bei').value
+        };
+        const response = await fetch('/sajili-haraka', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+        if (response.ok) {
+            alert('Hongera! Msusi amesajiliwa!');
             window.location.href = '/wasusi';
         } else {
-            alert('Imefeli kusajili, jaribu tena.');
+            alert('Imefeli kusajili!');
         }
     });
 </script>
-
 </body>
 </html>
