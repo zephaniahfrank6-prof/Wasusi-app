@@ -9,26 +9,21 @@ app.use(express.static('public'));
 const database = new Datastore('wasusi.db');
 database.loadDatabase();
 
+app.post('/sajili-haraka', (req, res) => {
+    const msusi = req.body;
+    database.insert(msusi, (err, doc) => {
+        if (err) return res.status(500).send("Kosa");
+        res.json({ status: "success" });
+    });
+});
+
 app.get('/wasusi', (req, res) => {
     database.find({}, (err, data) => {
-        if (err) return res.status(500).send(err);
-        res.json(data);
+        let html = `<h1>Wasusi App - Imeandaliwa na Profesa Zephaniah</h1>`;
+        html += `<ul>${data.map(d => `<li>${d.jina} - ${d.mtindo} (Tsh ${d.bei})</li>`).join('')}</ul>`;
+        html += `<br><a href="/">Rudi nyuma</a>`;
+        res.send(html);
     });
 });
 
-app.post('/sajili-haraka', (req, res) => {
-    const msusiMpya = {
-        jina: req.body.jina || "Neema",
-        mtindo: req.body.mtindo || "Mabutu",
-        bei: parseInt(req.body.bei) || 15000
-    };
-
-    database.insert(msusiMpya, (err, doc) => {
-        if (err) return res.status(500).send(err);
-        res.json(doc);
-    });
-});
-
-app.listen(3000, () => {
-    console.log("Mtambo unadunda vizuri kwenye Port 3000!");
-});
+app.listen(3000, () => console.log("Mtambo unadunda vizuri kwenye Port 3000!"));
